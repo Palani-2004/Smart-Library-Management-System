@@ -1,0 +1,3015 @@
+/*
+ * Author       : palani.ps.1712
+ * Generated on : 27-Nov-2026 15:31:23
+ * Version      : 1.0
+ */
+ application "Smart Library Management System"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Book_Issue
+		{
+			displayname = "Book Issue"
+			success message = "Issue Booked Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Issue_ID
+			(
+    			type = autonumber
+				displayname = "Issue ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Member
+			(
+				type = picklist	
+				values  = Member_Master[Member_Status == "Active" && Expiry_Date > zoho.currentdate].ID
+    			displayformat = [Member_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Book
+			(
+				type = picklist	
+				values  = Book_Master[Book_Status == "Active" && Available_Quantity > 0].ID
+    			displayformat = [Book_Name + " - " + Available_Quantity]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Issued_Date
+			(
+    			type = date
+				displayname = "Issued Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Due_Date
+			(
+    			type = date
+				displayname = "Due Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Issued_By
+			(
+    			type = text
+				displayname = "Issued By"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Issue_Status
+			(
+				type = picklist
+				displayname = "Issue Status"
+				maxchar = 100
+				values = {"Issued","Returned","Overdue"}
+				initial value = "Issued"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Remarks
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Book"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Book_Master
+		{
+			displayname = "Book Master"
+			success message = "Book Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Book_ID
+			(
+    			type = autonumber
+				displayname = "Book ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Book_Name
+			(
+    			type = text
+				displayname = "Book Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique ISBN_Number
+			(
+    			type = text
+				displayname = "ISBN Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Author_Name
+			(
+    			type = text
+				displayname = "Author Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Publisher
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Category
+			(
+				type = picklist	
+				values  = Category_Master[Status == "Active"].ID
+    			displayformat = [Category_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Language
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Tamil","English","Hindi"}
+    			description
+    			[
+    				type = help_text
+    			 	message = "Select a valid language"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Edition
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Published_Year
+			(
+				type = number
+				displayname = "Published Year"
+				maxchar = 4
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Total_Quantity
+			(
+				type = number
+				displayname = "Total Quantity"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Available_Quantity
+			(
+				type = number
+				displayname = "Available Quantity"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Shelf_Location
+			(
+    			type = text
+				displayname = "Shelf Location"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Book_Image
+			(
+    			type = image
+				displayname = "Book Image"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Book_Status
+			(
+				type = picklist
+				displayname = "Book Status "
+				maxchar = 100
+				values = {"Active","Inactive"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Book_Return
+		{
+			displayname = "Book Return"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Return_ID
+			(
+    			type = autonumber
+				displayname = "Return ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Issue_Reference
+			(
+				type = picklist	
+				displayname = "Issue Reference"
+				values  = Book_Issue[Issue_Status == "Issued" || Issue_Status == "Overdue"].ID
+    			displayformat = ["On : " + Issued_Date + " - By : " + Issued_By]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Member_Name
+			(
+    			type = text
+				displayname = "Member Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Book_Name
+			(
+    			type = text
+				displayname = "Book Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Issued_Date
+			(
+    			type = date
+				displayname = "Issued Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Due_Date
+			(
+    			type = date
+				displayname = "Due Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Return_Date
+			(
+    			type = date
+				displayname = "Return Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Late_Days
+			(
+				type = number
+				displayname = "Late Days"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Fine_per_Day
+			(
+				type = number
+				displayname = "Fine per Day"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Fine_Amount
+			(
+				displayname = "Fine Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Return_Condition
+			(
+				type = picklist
+				displayname = "Return Condition"
+				maxchar = 100
+				values = {"Good","Damaged","Lost"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Remarks
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Book_Master
+			(
+				type = picklist	
+				displayname = "Book Master"
+				values  = Book_Master.ID
+    			displayformat = [Book_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Category_Master
+		{
+			displayname = "Category Master"
+			success message = "Category Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Category_ID
+			(
+    			type = autonumber
+				displayname = "Category ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Category_Name
+			(
+    			type = text
+				displayname = "Category Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Fine_Management
+		{
+			displayname = "Fine Management"
+			success message = "Fine Management Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Fine_ID
+			(
+    			type = autonumber
+				displayname = "Fine ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Return_Reference
+			(
+				type = picklist	
+				displayname = "Return Reference"
+				values  = Book_Return[Fine_Amount != 0].ID
+    			displayformat = ["Book : " + Book_Name + "-  LDays :" + Late_Days]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Member
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Fine_Amount
+			(
+				displayname = "Fine Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Paid_Amount
+			(
+				displayname = "Paid Amount"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Balance_Amount
+			(
+				displayname = "Balance Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Date
+			(
+    			type = date
+				displayname = "Payment Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Mode
+			(
+				type = picklist
+				displayname = "Payment Mode"
+				maxchar = 100
+				values = {"Cash","UPI","Card","Bank Transfer"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Payment_Status
+			(
+				type = picklist
+				displayname = "Payment Status"
+				maxchar = 100
+				values = {"Pending","Partially Paid","Paid"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Member_Master
+		{
+			displayname = "Member Master"
+			success message = "Member Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Member_ID
+			(
+    			type = autonumber
+				displayname = "Member ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Member_Name
+			(
+    			type = text
+				displayname = "Member Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Member_Type
+			(
+				type = picklist
+				displayname = "Member Type"
+				maxchar = 100
+				values = {"Student","Staff","External"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have unique Mobile_Number
+			(
+    			type = phonenumber
+				displayname = "Mobile Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Membership_Date
+			(
+    			type = date
+				displayname = "Membership Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Expiry_Date
+			(
+    			type = date
+				displayname = "Expiry Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Address
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Member_Photo
+			(
+    			type = image
+				displayname = "Member Photo"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Member_Status
+			(
+				type = picklist
+				displayname = "Member Status"
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Category_Masters
+		{
+			displayName = "All Category Masters"
+			show all rows from Category_Master    
+			(
+				Category_ID as "Category ID"
+				Category_Name as "Category Name"
+				Status
+				Description
+			)
+
+		}
+		default list All_Book_Masters
+		{
+			displayName = "All Book Masters"
+			show all rows from Book_Master    
+			(
+				Book_ID as "Book ID"
+				ISBN_Number as "ISBN Number"
+				Book_Name as "Book Name"
+				Author_Name as "Author Name"
+				Publisher
+				Category
+				Language
+				Edition
+				Published_Year as "Published Year"
+				Total_Quantity as "Total Quantity"
+				Available_Quantity as "Available Quantity"
+				Shelf_Location as "Shelf Location"
+				Book_Image as "Book Image"
+				Book_Status as "Book Status "
+			)
+
+		}
+		default list All_Member_Masters
+		{
+			displayName = "All Member Masters"
+			show all rows from Member_Master    
+			(
+				Member_ID as "Member ID"
+				Member_Name as "Member Name"
+				Member_Type as "Member Type"
+				Email
+				Mobile_Number as "Mobile Number"
+				(
+					displayformat = plainnumber
+				)
+				Department
+				Membership_Date as "Membership Date"
+				Expiry_Date as "Expiry Date"
+				Address
+				Member_Photo as "Member Photo"
+				Member_Status as "Member Status"
+			)
+
+		}
+		default list All_Issues
+		{
+			displayName = "All Issues"
+			show all rows from Book_Issue    
+			(
+				Issue_ID as "Issue ID"
+				Member
+				Book
+				Issued_Date as "Issued Date"
+				Due_Date as "Due Date"
+				Issued_By as "Issued By"
+				Issue_Status as "Issue Status"
+				Remarks
+			)
+
+		}
+		default list Book_Return_Report
+		{
+			displayName = "Book Return Report"
+			show all rows from Book_Return    
+			(
+				Return_ID as "Return ID"
+				Issue_Reference as "Issue Reference"
+				Member_Name as "Member Name"
+				Book_Name as "Book Name"
+				Issued_Date as "Issued Date"
+				Due_Date as "Due Date"
+				Return_Date as "Return Date"
+				Late_Days as "Late Days"
+				Fine_Amount as "Fine Amount"
+				Return_Condition as "Return Condition"
+				Remarks
+				Fine_per_Day as "Fine per Day"
+				Book_Master as "Book Master"
+			)
+
+		}
+		default list All_Fine_Management
+		{
+			displayName = "All Fine Management"
+			show all rows from Fine_Management    
+			(
+				Fine_ID as "Fine ID"
+				Return_Reference as "Return Reference"
+				Member
+				Fine_Amount as "Fine Amount"
+				Paid_Amount as "Paid Amount"
+				Balance_Amount as "Balance Amount"
+				Payment_Date as "Payment Date"
+				Payment_Mode as "Payment Mode"
+				Payment_Status as "Payment Status"
+			)
+
+		}
+		list Available_Books
+		{
+			displayName = "Available Books"
+			show all rows from Book_Master  [Book_Status == "Active"]  
+			(
+				Book_ID as "Book ID"
+				ISBN_Number as "ISBN Number"
+				Book_Name as "Book Name"
+				Author_Name as "Author Name"
+				Publisher
+				Category
+				Language
+				Edition
+				Published_Year as "Published Year"
+				Total_Quantity as "Total Quantity"
+				Available_Quantity as "Available Quantity"
+				Shelf_Location as "Shelf Location"
+				Book_Image as "Book Image"
+				Book_Status as "Book Status "
+			)
+
+		}
+		list Active_Members
+		{
+			displayName = "Active Members"
+			show all rows from Member_Master  [Member_Status == "Active"]  
+			(
+				Member_ID as "Member ID"
+				Member_Name as "Member Name"
+				Member_Type as "Member Type"
+				Email
+				Mobile_Number as "Mobile Number"
+				(
+					displayformat = plainnumber
+				)
+				Department
+				Membership_Date as "Membership Date"
+				Expiry_Date as "Expiry Date"
+				Address
+				Member_Photo as "Member Photo"
+				Member_Status as "Member Status"
+			)
+
+		}
+		list Currently_Issued_Books
+		{
+			displayName = "Currently Issued Books"
+			show all rows from Book_Issue  [Issue_Status == "Issued"]  
+			(
+				Issue_ID as "Issue ID"
+				Member
+				Book
+				Issued_Date as "Issued Date"
+				Due_Date as "Due Date"
+				Issued_By as "Issued By"
+				Issue_Status as "Issue Status"
+				Remarks
+			)
+
+		}
+		list Overdue_Books
+		{
+			displayName = "Overdue Books"
+			show all rows from Book_Issue  [Due_Date < zoho.currentdate]  
+			(
+				Issue_ID as "Issue ID"
+				Member
+				Book
+				Issued_Date as "Issued Date"
+				Due_Date as "Due Date"
+				Issued_By as "Issued By"
+				Issue_Status as "Issue Status"
+				Remarks
+			)
+
+		}
+		list Pending_Fine_Report
+		{
+			displayName = "Pending Fine Report"
+			show all rows from Fine_Management  [Balance_Amount > 0]  
+			(
+				Fine_ID as "Fine ID"
+				Return_Reference as "Return Reference"
+				Member
+				Fine_Amount as "Fine Amount"
+				Paid_Amount as "Paid Amount"
+				Balance_Amount as "Balance Amount"
+				Payment_Date as "Payment Date"
+				Payment_Mode as "Payment Mode"
+				Payment_Status as "Payment Status"
+			)
+
+		}
+	}
+	pages
+	{
+		page Dashboard
+		{
+			displayname = "Dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\t// ==========================================\n\t// 1. INVENTORY KPIs\n\t// ==========================================\n\ttotalTitles = Book_Master[ID != 0].count();\n\ttotalCopies = 0;\n\tavailableCopies = 0;\n\tlowStockCount = 0;\n\tfor each  bookRec in Book_Master[ID != 0]\n\t{\n\t\ttotalCopies = totalCopies + ifnull(bookRec.Total_Quantity,0);\n\t\tavailableCopies = availableCopies + ifnull(bookRec.Available_Quantity,0);\n\t\tif(ifnull(bookRec.Available_Quantity,0) &lt;= 2)\n\t\t{\n\t\t\tlowStockCount = lowStockCount + 1;\n\t\t}\n\t}\n\tactiveIssues = Book_Issue[Issue_Status != &quot;Returned&quot;].count();\n\toverdueIssues = Book_Issue[Issue_Status != &quot;Returned&quot; &amp;&amp; Due_Date &lt; zoho.currentdate].count();\n\t// ==========================================\n\t// 2. MEMBER KPIs\n\t// ==========================================\n\ttotalMembers = Member_Master[ID != 0].count();\n\tactiveMembers = Member_Master[Member_Status == &quot;Active&quot;].count();\n\tinactiveMembers = totalMembers - activeMembers;\n\texpiringMembers = Member_Master[Member_Status == &quot;Active&quot; &amp;&amp; Expiry_Date &gt;= zoho.currentdate &amp;&amp; Expiry_Date &lt;= zoho.currentdate.addDay(30)].count();\n\t// ==========================================\n\t// 3. FINE KPIs\n\t// ==========================================\n\ttotalFine = 0;\n\tcollectedFine = 0;\n\toutstandingFine = 0;\n\tpendingFineCount = 0;\n\tfor each  fineRec in Fine_Management[ID != 0]\n\t{\n\t\ttotalFine = totalFine + ifnull(fineRec.Fine_Amount,0);\n\t\tcollectedFine = collectedFine + ifnull(fineRec.Paid_Amount,0);\n\t\toutstandingFine = outstandingFine + ifnull(fineRec.Balance_Amount,0);\n\t\tif(ifnull(fineRec.Balance_Amount,0) &gt; 0)\n\t\t{\n\t\t\tpendingFineCount = pendingFineCount + 1;\n\t\t}\n\t}\n\t// ==========================================\n\t// 4. MONTHLY ANALYTICS - LAST 6 MONTHS\n\t// ==========================================\n\tmonthLabels = List();\n\tmonthlyIssues = List();\n\tmonthlyReturns = List();\n\tmonthlyFines = List();\n\tbaseMonth = zoho.currentdate.toStartOfMonth();\n\tfor each  monthOffset in {5,4,3,2,1,0}\n\t{\n\t\tmonthStart = baseMonth.addMonth(0 - monthOffset);\n\t\tnextMonth = monthStart.addMonth(1);\n\t\tmonthLabels.add(monthStart.toString(&quot;MMM yyyy&quot;));\n\t\tissueCount = Book_Issue[Issued_Date &gt;= monthStart &amp;&amp; Issued_Date &lt; nextMonth].count();\n\t\treturnCount = Book_Return[Return_Date &gt;= monthStart &amp;&amp; Return_Date &lt; nextMonth].count();\n\t\tfineAmount = 0;\n\t\tfor each  paymentRec in Fine_Management[Payment_Date &gt;= monthStart &amp;&amp; Payment_Date &lt; nextMonth]\n\t\t{\n\t\t\tfineAmount = fineAmount + ifnull(paymentRec.Paid_Amount,0);\n\t\t}\n\t\tmonthlyIssues.add(issueCount);\n\t\tmonthlyReturns.add(returnCount);\n\t\tmonthlyFines.add(fineAmount);\n\t}\n\t// ==========================================\n\t// 5. TOP 10 MOST ISSUED BOOKS\n\t// ==========================================\n\tbookNames = List();\n\tbookIssueCounts = List();\n\tbookIDs = List();\n\tfor each  topBook in Book_Master[ID != 0]\n\t{\n\t\tissueCountForBook = Book_Issue[Book == topBook.ID].count();\n\t\tif(issueCountForBook &gt; 0)\n\t\t{\n\t\t\tbookNames.add(topBook.Book_Name);\n\t\t\tbookIssueCounts.add(issueCountForBook);\n\t\t\tbookIDs.add(topBook.ID);\n\t\t}\n\t}\n\tsortedBookCounts = bookIssueCounts;\n\tsortedBookCounts.sort(false);\n\tshownBookIDs = List();\n\t// ==========================================\n\t// 6. LATEST 10 TRANSACTIONS\n\t// ==========================================\n\tlatestIssues = Book_Issue[ID != 0] sort by Issued_Date desc range from 0 to 9;\n\tlatestReturns = Book_Return[ID != 0] sort by Return_Date desc range from 0 to 9;\n\t// ==========================================\n\t// 7. MAXIMUM CHART VALUES\n\t// ==========================================\n\tmaxActivity = 1;\n\tmaxFine = 1;\n\tfor each  activityCount in monthlyIssues\n\t{\n\t\tif(activityCount &gt; maxActivity)\n\t\t{\n\t\t\tmaxActivity = activityCount;\n\t\t}\n\t}\n\tfor each  returnCountValue in monthlyReturns\n\t{\n\t\tif(returnCountValue &gt; maxActivity)\n\t\t{\n\t\t\tmaxActivity = returnCountValue;\n\t\t}\n\t}\n\tfor each  fineValue in monthlyFines\n\t{\n\t\tif(fineValue &gt; maxFine)\n\t\t{\n\t\t\tmaxFine = fineValue;\n\t\t}\n\t}\n\t%&gt;\n&lt;div id=&quot;library-dashboard&quot;&gt;\n\n    &lt;style&gt;\n\n    #library-dashboard {\n        font-family:Inter,&apos;Segoe UI&apos;,sans-serif;\n        background:#f5f7fb;\n        color:#263449;\n        padding:22px;\n        border-radius:12px;\n    }\n\n    #library-dashboard * {\n        box-sizing:border-box;\n    }\n\n    #library-dashboard .header {\n        display:flex;\n        justify-content:space-between;\n        align-items:center;\n        flex-wrap:wrap;\n        gap:12px;\n        margin-bottom:24px;\n    }\n\n    #library-dashboard h2 {\n        margin:0;\n        color:#172d4d;\n        font-size:25px;\n    }\n\n    #library-dashboard .muted {\n        color:#8995a7;\n        font-size:12px;\n        margin-top:6px;\n    }\n\n    #library-dashboard .date {\n        background:white;\n        border:1px solid #e5eaf1;\n        border-radius:8px;\n        padding:10px 14px;\n        font-size:12px;\n        color:#64748b;\n    }\n\n    #library-dashboard .section-title {\n        font-size:15px;\n        font-weight:700;\n        margin:25px 0 13px;\n        color:#263b59;\n    }\n\n    #library-dashboard .grid {\n        display:grid;\n        grid-template-columns:repeat(4,minmax(0,1fr));\n        gap:14px;\n    }\n\n    #library-dashboard .card,\n    #library-dashboard .panel {\n        background:white;\n        border:1px solid #e9edf3;\n        border-radius:11px;\n        padding:18px;\n        box-shadow:0 2px 8px rgba(31,45,61,.025);\n        min-width:0;\n    }\n\n    #library-dashboard .icon {\n        width:36px;\n        height:36px;\n        border-radius:9px;\n        display:grid;\n        place-items:center;\n        font-size:18px;\n    }\n\n    #library-dashboard .blue {\n        background:#eaf2ff;\n        color:#3478db;\n    }\n\n    #library-dashboard .green {\n        background:#e7f7ef;\n        color:#199b66;\n    }\n\n    #library-dashboard .orange {\n        background:#fff3e5;\n        color:#e99a35;\n    }\n\n    #library-dashboard .red {\n        background:#fff0ef;\n        color:#df625b;\n    }\n\n    #library-dashboard .purple {\n        background:#f1edff;\n        color:#8064d9;\n    }\n\n    #library-dashboard .label {\n        font-size:12px;\n        color:#8793a5;\n        margin-top:14px;\n    }\n\n    #library-dashboard .value {\n        font-size:27px;\n        font-weight:750;\n        color:#243650;\n        margin-top:5px;\n    }\n\n    #library-dashboard .sub {\n        font-size:11px;\n        color:#96a1b1;\n        margin-top:6px;\n    }\n\n    #library-dashboard .two-grid {\n        display:grid;\n        grid-template-columns:1fr 1fr;\n        gap:15px;\n    }\n\n    #library-dashboard .panel h3 {\n        font-size:14px;\n        color:#293d59;\n        margin:0 0 17px;\n    }\n\n    #library-dashboard table {\n        width:100%;\n        border-collapse:collapse;\n        min-width:430px;\n    }\n\n    #library-dashboard th {\n        text-align:left;\n        background:#f8f9fb;\n        color:#99a4b3;\n        font-size:10px;\n        padding:11px 9px;\n    }\n\n    #library-dashboard td {\n        padding:11px 9px;\n        font-size:11px;\n        color:#64748b;\n        border-bottom:1px solid #f0f2f6;\n    }\n\n    #library-dashboard .table-wrap {\n        overflow-x:auto;\n    }\n\n    #library-dashboard .alert {\n        display:flex;\n        justify-content:space-between;\n        align-items:center;\n        padding:12px 0;\n        border-bottom:1px solid #f0f2f6;\n        font-size:12px;\n        color:#52647c;\n    }\n\n    #library-dashboard .alert:last-child {\n        border:0;\n    }\n\n    #library-dashboard .alert strong {\n        color:#d47c3a;\n    }\n\n    #library-dashboard .bar-row {\n        margin:15px 0;\n    }\n\n    #library-dashboard .bar-heading {\n        display:flex;\n        justify-content:space-between;\n        font-size:11px;\n        color:#64748b;\n        margin-bottom:6px;\n    }\n\n    #library-dashboard .bar-bg {\n        height:7px;\n        background:#edf1f6;\n        border-radius:8px;\n        overflow:hidden;\n    }\n\n    #library-dashboard .bar-fill {\n        height:100%;\n        background:#5687d5;\n        border-radius:8px;\n    }\n\n    #library-dashboard .status {\n        padding:5px 8px;\n        border-radius:15px;\n        font-size:10px;\n        font-weight:600;\n    }\n\n    #library-dashboard .issued {\n        background:#eaf2ff;\n        color:#3979cf;\n    }\n\n    #library-dashboard .returned {\n        background:#e7f7ef;\n        color:#21936b;\n    }\n\n    #library-dashboard .overdue {\n        background:#fff0ef;\n        color:#d85e57;\n    }\n\n    /* CLICKABLE KPIs */\n\n    #library-dashboard .kpi-link {\n        display:block;\n        text-decoration:none;\n        color:inherit;\n        min-width:0;\n    }\n\n    #library-dashboard .kpi-link .card {\n        height:100%;\n        transition:.2s ease;\n    }\n\n    #library-dashboard .kpi-link:hover .card {\n        border-color:#8bb5ed;\n        transform:translateY(-3px);\n        box-shadow:0 5px 14px rgba(31,45,61,.08);\n    }\n\n    /* CLICKABLE ALERTS */\n\n    #library-dashboard .alert-link {\n        display:block;\n        text-decoration:none;\n        color:inherit;\n    }\n\n    #library-dashboard .alert-link:hover {\n        background:#f8fbff;\n    }\n\n    /* QUICK ACTIONS */\n\n    #library-dashboard .quick-actions {\n        display:grid;\n        grid-template-columns:repeat(4,minmax(0,1fr));\n        gap:14px;\n    }\n\n    #library-dashboard .action-card {\n        display:flex;\n        align-items:center;\n        gap:13px;\n        padding:17px;\n        background:white;\n        border:1px solid #e9edf3;\n        border-radius:11px;\n        text-decoration:none;\n        color:#263449;\n        transition:.2s ease;\n    }\n\n    #library-dashboard .action-card:hover {\n        border-color:#8bb5ed;\n        transform:translateY(-3px);\n        box-shadow:0 5px 14px rgba(31,45,61,.08);\n    }\n\n    #library-dashboard .action-icon {\n        width:42px;\n        height:42px;\n        min-width:42px;\n        display:grid;\n        place-items:center;\n        border-radius:10px;\n        font-size:21px;\n    }\n\n    #library-dashboard .action-title {\n        font-size:13px;\n        font-weight:650;\n        color:#263449;\n    }\n\n    #library-dashboard .action-desc {\n        font-size:10px;\n        color:#8995a7;\n        margin-top:5px;\n    }\n\n    /* ANALYTICS */\n\n    #library-dashboard .analytics-grid {\n        display:grid;\n        grid-template-columns:1fr 1fr;\n        gap:15px;\n    }\n\n    #library-dashboard .chart-panel {\n        background:#fff;\n        border:1px solid #e9edf3;\n        border-radius:11px;\n        padding:20px;\n        min-width:0;\n    }\n\n    #library-dashboard .chart-panel h3 {\n        font-size:14px;\n        color:#293d59;\n        margin:0 0 20px;\n    }\n\n    #library-dashboard .month-chart {\n        display:flex;\n        flex-direction:column;\n        gap:15px;\n    }\n\n    #library-dashboard .month-row {\n        display:grid;\n        grid-template-columns:68px 1fr;\n        gap:10px;\n        align-items:center;\n    }\n\n    #library-dashboard .month-name {\n        font-size:11px;\n        color:#64748b;\n    }\n\n    #library-dashboard .bar-group {\n        display:flex;\n        flex-direction:column;\n        gap:5px;\n    }\n\n    #library-dashboard .chart-track {\n        height:9px;\n        background:#edf1f6;\n        border-radius:10px;\n        overflow:hidden;\n    }\n\n    #library-dashboard .chart-fill {\n        height:100%;\n        border-radius:10px;\n    }\n\n    #library-dashboard .issue-fill {\n        background:#5687d5;\n    }\n\n    #library-dashboard .return-fill {\n        background:#22ad83;\n    }\n\n    #library-dashboard .fine-fill {\n        background:#9875d9;\n    }\n\n    #library-dashboard .chart-legend {\n        display:flex;\n        flex-wrap:wrap;\n        gap:15px;\n        margin-top:18px;\n        font-size:11px;\n        color:#64748b;\n    }\n\n    #library-dashboard .legend-dot {\n        display:inline-block;\n        width:9px;\n        height:9px;\n        border-radius:50%;\n        margin-right:5px;\n    }\n\n    #library-dashboard .top-book-row {\n        display:flex;\n        align-items:center;\n        gap:10px;\n        padding:12px 0;\n        border-bottom:1px solid #f0f2f6;\n    }\n\n    #library-dashboard .rank {\n        width:27px;\n        height:27px;\n        min-width:27px;\n        display:grid;\n        place-items:center;\n        background:#eaf2ff;\n        color:#3478db;\n        border-radius:8px;\n        font-size:11px;\n        font-weight:700;\n    }\n\n    #library-dashboard .top-book-name {\n        flex:1;\n        min-width:0;\n        font-size:12px;\n        color:#52647c;\n        overflow-wrap:anywhere;\n    }\n\n    #library-dashboard .top-book-count {\n        font-size:12px;\n        font-weight:700;\n        color:#263449;\n        white-space:nowrap;\n    }\n\n    #library-dashboard .empty-message {\n        font-size:12px;\n        color:#8995a7;\n        padding:15px 0;\n    }\n\n    #library-dashboard .footer {\n        text-align:center;\n        color:#a0a9b6;\n        font-size:10px;\n        padding-top:24px;\n    }\n\n    @media(max-width:900px) {\n        #library-dashboard .grid {\n            grid-template-columns:repeat(2,1fr);\n        }\n\n        #library-dashboard .two-grid,\n        #library-dashboard .analytics-grid {\n            grid-template-columns:1fr;\n        }\n\n        #library-dashboard .quick-actions {\n            grid-template-columns:repeat(2,1fr);\n        }\n    }\n\n    @media(max-width:520px) {\n        #library-dashboard {\n            padding:12px;\n        }\n\n        #library-dashboard .card {\n            padding:13px;\n        }\n\n        #library-dashboard .value {\n            font-size:22px;\n        }\n\n        #library-dashboard h2 {\n            font-size:20px;\n        }\n\n        #library-dashboard .quick-actions {\n            grid-template-columns:1fr;\n        }\n    }\n\n    &lt;/style&gt;\n\n\n    &lt;!-- ======================================\n         HEADER\n    ======================================= --&gt;\n\n    &lt;div class=&quot;header&quot;&gt;\n        &lt;div&gt;\n            &lt;h2&gt;Library Dashboard&lt;/h2&gt;\n            &lt;div class=&quot;muted&quot;&gt;Live overview of library operations&lt;/div&gt;\n        &lt;/div&gt;\n\n        &lt;div class=&quot;date&quot;&gt;\n            &lt;%=zoho.currentdate.toString(&quot;dd MMM yyyy&quot;)%&gt;\n        &lt;/div&gt;\n    &lt;/div&gt;\n\n\n    &lt;!-- ======================================\n         INVENTORY KPIs\n    ======================================= --&gt;\n\n    &lt;div class=&quot;section-title&quot;&gt;Inventory Overview&lt;/div&gt;\n\n    &lt;div class=&quot;grid&quot;&gt;\n\n        &lt;a href=&quot;#Report:All_Books&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon blue&quot;&gt;\u25A4&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Total Book Copies&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;&lt;%=totalCopies%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;&lt;%=totalTitles%&gt; book titles&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Report:Available_Books&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon green&quot;&gt;\u2713&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Available Copies&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;&lt;%=availableCopies%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Ready for issue&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Report:Currently_Issued_Books&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon orange&quot;&gt;\u25A3&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Active Issues&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;&lt;%=activeIssues%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Currently with members&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Report:Overdue_Books&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon red&quot;&gt;\u25F7&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Overdue Issues&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;&lt;%=overdueIssues%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Past due date&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n    &lt;/div&gt;\n\n\n    &lt;!-- ======================================\n         MEMBER KPIs\n    ======================================= --&gt;\n\n    &lt;div class=&quot;section-title&quot;&gt;Member Overview&lt;/div&gt;\n\n    &lt;div class=&quot;grid&quot;&gt;\n\n        &lt;a href=&quot;#Report:All_Members&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon purple&quot;&gt;\u2659&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Total Members&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;&lt;%=totalMembers%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Registered members&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Report:Active_Members&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon green&quot;&gt;\u2659&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Active Members&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;&lt;%=activeMembers%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Currently active&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Report:All_Members&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon orange&quot;&gt;\u2659&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Inactive Members&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;&lt;%=inactiveMembers%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Inactive registrations&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Report:All_Members&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon red&quot;&gt;\u25F7&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Expiring Memberships&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;&lt;%=expiringMembers%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Expiring within 30 days&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n    &lt;/div&gt;\n\n\n    &lt;!-- ======================================\n         FINE KPIs\n    ======================================= --&gt;\n\n    &lt;div class=&quot;section-title&quot;&gt;Fine Overview&lt;/div&gt;\n\n    &lt;div class=&quot;grid&quot;&gt;\n\n        &lt;a href=&quot;#Report:Fine_Collection_Report&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon purple&quot;&gt;\u20B9&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Total Fine Generated&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;\u20B9 &lt;%=totalFine%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Total fines recorded&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Report:Fine_Collection_Report&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon green&quot;&gt;\u20B9&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Fine Collected&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;\u20B9 &lt;%=collectedFine%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;Total payments received&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Report:Pending_Fine_Report&quot; class=&quot;kpi-link&quot;&gt;\n            &lt;div class=&quot;card&quot;&gt;\n                &lt;div class=&quot;icon orange&quot;&gt;\u20B9&lt;/div&gt;\n                &lt;div class=&quot;label&quot;&gt;Outstanding Fine&lt;/div&gt;\n                &lt;div class=&quot;value&quot;&gt;\u20B9 &lt;%=outstandingFine%&gt;&lt;/div&gt;\n                &lt;div class=&quot;sub&quot;&gt;&lt;%=pendingFineCount%&gt; unpaid/partially paid records&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n    &lt;/div&gt;\n\n\n    &lt;!-- ======================================\n         QUICK ACTIONS\n    ======================================= --&gt;\n\n    &lt;div class=&quot;section-title&quot;&gt;Quick Actions&lt;/div&gt;\n\n    &lt;div class=&quot;quick-actions&quot;&gt;\n\n        &lt;a href=&quot;#Form:Book_Master&quot; class=&quot;action-card&quot;&gt;\n            &lt;div class=&quot;action-icon blue&quot;&gt;\uFF0B&lt;/div&gt;\n            &lt;div&gt;\n                &lt;div class=&quot;action-title&quot;&gt;Add Book&lt;/div&gt;\n                &lt;div class=&quot;action-desc&quot;&gt;Register a new book&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Form:Member_Master&quot; class=&quot;action-card&quot;&gt;\n            &lt;div class=&quot;action-icon green&quot;&gt;\u2659&lt;/div&gt;\n            &lt;div&gt;\n                &lt;div class=&quot;action-title&quot;&gt;Register Member&lt;/div&gt;\n                &lt;div class=&quot;action-desc&quot;&gt;Add a new member&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Form:Book_Issue&quot; class=&quot;action-card&quot;&gt;\n            &lt;div class=&quot;action-icon purple&quot;&gt;\u2197&lt;/div&gt;\n            &lt;div&gt;\n                &lt;div class=&quot;action-title&quot;&gt;Issue Book&lt;/div&gt;\n                &lt;div class=&quot;action-desc&quot;&gt;Issue books to members&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n        &lt;a href=&quot;#Form:Book_Return&quot; class=&quot;action-card&quot;&gt;\n            &lt;div class=&quot;action-icon orange&quot;&gt;\u21A9&lt;/div&gt;\n            &lt;div&gt;\n                &lt;div class=&quot;action-title&quot;&gt;Return Book&lt;/div&gt;\n                &lt;div class=&quot;action-desc&quot;&gt;Process book returns&lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/a&gt;\n\n    &lt;/div&gt;\n\n\n    &lt;!-- ======================================\n         LIBRARY ALERTS\n    ======================================= --&gt;\n\n    &lt;div class=&quot;section-title&quot;&gt;Library Alerts&lt;/div&gt;\n\n    &lt;div class=&quot;two-grid&quot;&gt;\n\n        &lt;div class=&quot;panel&quot;&gt;\n\n            &lt;h3&gt;Requires Attention&lt;/h3&gt;\n\n            &lt;a href=&quot;#Report:Overdue_Books&quot; class=&quot;alert-link&quot;&gt;\n                &lt;div class=&quot;alert&quot;&gt;\n                    &lt;span&gt;Overdue Books&lt;/span&gt;\n                    &lt;strong&gt;&lt;%=overdueIssues%&gt;&lt;/strong&gt;\n                &lt;/div&gt;\n            &lt;/a&gt;\n\n            &lt;a href=&quot;#Report:Available_Books&quot; class=&quot;alert-link&quot;&gt;\n                &lt;div class=&quot;alert&quot;&gt;\n                    &lt;span&gt;Low Stock Books (Available \u2264 2)&lt;/span&gt;\n                    &lt;strong&gt;&lt;%=lowStockCount%&gt;&lt;/strong&gt;\n                &lt;/div&gt;\n            &lt;/a&gt;\n\n            &lt;a href=&quot;#Report:All_Members&quot; class=&quot;alert-link&quot;&gt;\n                &lt;div class=&quot;alert&quot;&gt;\n                    &lt;span&gt;Expiring Memberships (30 days)&lt;/span&gt;\n                    &lt;strong&gt;&lt;%=expiringMembers%&gt;&lt;/strong&gt;\n                &lt;/div&gt;\n            &lt;/a&gt;\n\n            &lt;a href=&quot;#Report:Pending_Fine_Report&quot; class=&quot;alert-link&quot;&gt;\n                &lt;div class=&quot;alert&quot;&gt;\n                    &lt;span&gt;Outstanding Fine Records&lt;/span&gt;\n                    &lt;strong&gt;&lt;%=pendingFineCount%&gt;&lt;/strong&gt;\n                &lt;/div&gt;\n            &lt;/a&gt;\n\n        &lt;/div&gt;\n\n\n        &lt;!-- CATEGORY DISTRIBUTION --&gt;\n\n        &lt;div class=&quot;panel&quot;&gt;\n\n            &lt;h3&gt;Category-wise Book Distribution&lt;/h3&gt;\n&lt;%\n\tfor each  catRec in Category_Master[ID != 0]\n\t{\n\t\tcategoryBooks = Book_Master[Category == catRec.ID].count();\n\t\tcategoryCopies = 0;\n\t\tfor each  catBook in Book_Master[Category == catRec.ID]\n\t\t{\n\t\t\tcategoryCopies = categoryCopies + ifnull(catBook.Total_Quantity,0);\n\t\t}\n\t\tif(totalCopies &gt; 0)\n\t\t{\n\t\t\tcategoryPercent = (categoryCopies * 100) / totalCopies;\n\t\t}\n\t\telse\n\t\t{\n\t\t\tcategoryPercent = 0;\n\t\t}\n\t\t%&gt;\n&lt;div class=&quot;bar-row&quot;&gt;\n\n                    &lt;div class=&quot;bar-heading&quot;&gt;\n                        &lt;span&gt;&lt;%=catRec.Category_Name%&gt;&lt;/span&gt;\n                        &lt;span&gt;&lt;%=categoryCopies%&gt; copies&lt;/span&gt;\n                    &lt;/div&gt;\n\n                    &lt;div class=&quot;bar-bg&quot;&gt;\n                        &lt;div class=&quot;bar-fill&quot;\n                             style=&quot;width:&lt;%=categoryPercent%&gt;%;&quot;&gt;\n                        &lt;/div&gt;\n                    &lt;/div&gt;\n\n                    &lt;div class=&quot;sub&quot;&gt;&lt;%=categoryBooks%&gt; titles&lt;/div&gt;\n\n                &lt;/div&gt;\n&lt;%\n\t}\n\t%&gt;\n&lt;/div&gt;\n\n    &lt;/div&gt;\n\n\n    &lt;!-- ======================================\n         MONTHLY ANALYTICS\n    ======================================= --&gt;\n\n    &lt;div class=&quot;section-title&quot;&gt;Library Analytics&lt;/div&gt;\n\n    &lt;div class=&quot;analytics-grid&quot;&gt;\n\n\n        &lt;!-- MONTHLY ISSUES VS RETURNS --&gt;\n\n        &lt;div class=&quot;chart-panel&quot;&gt;\n\n            &lt;h3&gt;Monthly Issues vs Returns&lt;/h3&gt;\n\n            &lt;div class=&quot;month-chart&quot;&gt;\n&lt;%\n\tfor each  monthIndex in {0,1,2,3,4,5}\n\t{\n\t\tissueWidth = (monthlyIssues.get(monthIndex) * 100) / maxActivity;\n\t\treturnWidth = (monthlyReturns.get(monthIndex) * 100) / maxActivity;\n\t\t%&gt;\n&lt;div class=&quot;month-row&quot;&gt;\n\n                        &lt;div class=&quot;month-name&quot;&gt;\n                            &lt;%=monthLabels.get(monthIndex)%&gt;\n                        &lt;/div&gt;\n\n                        &lt;div class=&quot;bar-group&quot;&gt;\n\n                            &lt;div class=&quot;chart-track&quot;&gt;\n                                &lt;div class=&quot;chart-fill issue-fill&quot;\n                                     style=&quot;width:&lt;%=issueWidth%&gt;%;&quot;&gt;\n                                &lt;/div&gt;\n                            &lt;/div&gt;\n\n                            &lt;div class=&quot;chart-track&quot;&gt;\n                                &lt;div class=&quot;chart-fill return-fill&quot;\n                                     style=&quot;width:&lt;%=returnWidth%&gt;%;&quot;&gt;\n                                &lt;/div&gt;\n                            &lt;/div&gt;\n\n                            &lt;div class=&quot;sub&quot;&gt;\n                                Issued: &lt;%=monthlyIssues.get(monthIndex)%&gt;\n                                &amp;nbsp; | &amp;nbsp;\n                                Returned: &lt;%=monthlyReturns.get(monthIndex)%&gt;\n                            &lt;/div&gt;\n\n                        &lt;/div&gt;\n\n                    &lt;/div&gt;\n&lt;%\n\t}\n\t%&gt;\n&lt;/div&gt;\n\n            &lt;div class=&quot;chart-legend&quot;&gt;\n                &lt;span&gt;\n                    &lt;span class=&quot;legend-dot&quot; style=&quot;background:#5687d5;&quot;&gt;&lt;/span&gt;\n                    Issued\n                &lt;/span&gt;\n\n                &lt;span&gt;\n                    &lt;span class=&quot;legend-dot&quot; style=&quot;background:#22ad83;&quot;&gt;&lt;/span&gt;\n                    Returned\n                &lt;/span&gt;\n            &lt;/div&gt;\n\n        &lt;/div&gt;\n\n\n        &lt;!-- MONTHLY FINE COLLECTION --&gt;\n\n        &lt;div class=&quot;chart-panel&quot;&gt;\n\n            &lt;h3&gt;Monthly Fine Collection&lt;/h3&gt;\n\n            &lt;div class=&quot;month-chart&quot;&gt;\n&lt;%\n\tfor each  fineIndex in {0,1,2,3,4,5}\n\t{\n\t\tfineWidth = (monthlyFines.get(fineIndex) * 100) / maxFine;\n\t\t%&gt;\n&lt;div class=&quot;month-row&quot;&gt;\n\n                        &lt;div class=&quot;month-name&quot;&gt;\n                            &lt;%=monthLabels.get(fineIndex)%&gt;\n                        &lt;/div&gt;\n\n                        &lt;div class=&quot;bar-group&quot;&gt;\n\n                            &lt;div class=&quot;chart-track&quot;&gt;\n                                &lt;div class=&quot;chart-fill fine-fill&quot;\n                                     style=&quot;width:&lt;%=fineWidth%&gt;%;&quot;&gt;\n                                &lt;/div&gt;\n                            &lt;/div&gt;\n\n                            &lt;div class=&quot;sub&quot;&gt;\n                                \u20B9 &lt;%=monthlyFines.get(fineIndex)%&gt;\n                            &lt;/div&gt;\n\n                        &lt;/div&gt;\n\n                    &lt;/div&gt;\n&lt;%\n\t}\n\t%&gt;\n&lt;/div&gt;\n\n            &lt;div class=&quot;chart-legend&quot;&gt;\n                &lt;span&gt;\n                    &lt;span class=&quot;legend-dot&quot; style=&quot;background:#9875d9;&quot;&gt;&lt;/span&gt;\n                    Fine collected\n                &lt;/span&gt;\n            &lt;/div&gt;\n\n        &lt;/div&gt;\n\n\n        &lt;!-- TOP 10 MOST ISSUED BOOKS --&gt;\n\n        &lt;div class=&quot;chart-panel&quot;&gt;\n\n            &lt;h3&gt;Top 10 Most Issued Books&lt;/h3&gt;\n&lt;%\n\ttopBookCounter = 0;\n\tshownBookIDs = List();\n\tfor each  targetCount in sortedBookCounts\n\t{\n\t\tif(topBookCounter &lt; 10)\n\t\t{\n\t\t\tfor each  topIndex in {0,1,2,3,4,5,6,7,8,9}\n\t\t\t{\n\t\t\t\tif(topIndex &lt; bookIssueCounts.size())\n\t\t\t\t{\n\t\t\t\t\tif(bookIssueCounts.get(topIndex) == targetCount)\n\t\t\t\t\t{\n\t\t\t\t\t\tif(!shownBookIDs.contains(bookIDs.get(topIndex)))\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tshownBookIDs.add(bookIDs.get(topIndex));\n\t\t\t\t\t\t\ttopBookCounter = topBookCounter + 1;\n\t\t\t\t\t\t\t%&gt;\n&lt;div class=&quot;top-book-row&quot;&gt;\n\n                                        &lt;div class=&quot;rank&quot;&gt;\n                                            &lt;%=topBookCounter%&gt;\n                                        &lt;/div&gt;\n\n                                        &lt;div class=&quot;top-book-name&quot;&gt;\n                                            &lt;%=bookNames.get(topIndex)%&gt;\n                                        &lt;/div&gt;\n\n                                        &lt;div class=&quot;top-book-count&quot;&gt;\n                                            &lt;%=targetCount%&gt; issues\n                                        &lt;/div&gt;\n\n                                    &lt;/div&gt;\n&lt;%\n\t\t\t\t\t\t\tbreak;\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tif(topBookCounter == 0)\n\t{\n\t\t%&gt;\n&lt;div class=&quot;empty-message&quot;&gt;\n                    No book issue records available yet.\n                &lt;/div&gt;\n&lt;%\n\t}\n\t%&gt;\n&lt;/div&gt;\n\n    &lt;/div&gt;\n\n\n    &lt;!-- ======================================\n         RECENT 10 ISSUE TRANSACTIONS\n    ======================================= --&gt;\n\n    &lt;div class=&quot;section-title&quot;&gt;Book Issue Register&lt;/div&gt;\n\n    &lt;div class=&quot;panel&quot;&gt;\n\n        &lt;h3&gt;Latest 10 Issue Transactions&lt;/h3&gt;\n\n        &lt;div class=&quot;table-wrap&quot;&gt;\n\n            &lt;table&gt;\n\n                &lt;thead&gt;\n                    &lt;tr&gt;\n                        &lt;th&gt;MEMBER&lt;/th&gt;\n                        &lt;th&gt;BOOK&lt;/th&gt;\n                        &lt;th&gt;ISSUE DATE&lt;/th&gt;\n                        &lt;th&gt;DUE DATE&lt;/th&gt;\n                        &lt;th&gt;STATUS&lt;/th&gt;\n                    &lt;/tr&gt;\n                &lt;/thead&gt;\n\n                &lt;tbody&gt;\n&lt;%\n\tissueCounter = 0;\n\tfor each  issueRec in latestIssues\n\t{\n\t\tissueCounter = issueCounter + 1;\n\t\tissueStatus = issueRec.Issue_Status;\n\t\tif(issueStatus != &quot;Returned&quot; &amp;&amp; issueRec.Due_Date &lt; zoho.currentdate)\n\t\t{\n\t\t\tissueStatus = &quot;Overdue&quot;;\n\t\t}\n\t\tmemberRec = Member_Master[ID == issueRec.Member];\n\t\tbookRec = Book_Master[ID == issueRec.Book];\n\t\t%&gt;\n&lt;tr&gt;\n\n                        &lt;td&gt;\n                            &lt;%=if(memberRec.count() &gt; 0,memberRec.Member_Name,&quot;Unknown Member&quot;)%&gt;\n                        &lt;/td&gt;\n\n                        &lt;td&gt;\n                            &lt;%=if(bookRec.count() &gt; 0,bookRec.Book_Name,&quot;Unknown Book&quot;)%&gt;\n                        &lt;/td&gt;\n\n                        &lt;td&gt;&lt;%=issueRec.Issued_Date%&gt;&lt;/td&gt;\n\n                        &lt;td&gt;&lt;%=issueRec.Due_Date%&gt;&lt;/td&gt;\n\n                        &lt;td&gt;\n\n                            &lt;span class=&quot;status\n                            &lt;%=if(issueStatus == &quot;Returned&quot;,&quot;returned&quot;,if(issueStatus == &quot;Overdue&quot;,&quot;overdue&quot;,&quot;issued&quot;))%&gt;&quot;&gt;\n\n                                &lt;%=issueStatus%&gt;\n\n                            &lt;/span&gt;\n\n                        &lt;/td&gt;\n\n                    &lt;/tr&gt;\n&lt;%\n\t}\n\tif(issueCounter == 0)\n\t{\n\t\t%&gt;\n&lt;tr&gt;\n                        &lt;td colspan=&quot;5&quot;&gt;No issue transactions found.&lt;/td&gt;\n                    &lt;/tr&gt;\n&lt;%\n\t}\n\t%&gt;\n&lt;/tbody&gt;\n\n            &lt;/table&gt;\n\n        &lt;/div&gt;\n\n    &lt;/div&gt;\n\n\n    &lt;!-- ======================================\n         RECENT 10 RETURN TRANSACTIONS\n    ======================================= --&gt;\n\n    &lt;div class=&quot;section-title&quot;&gt;Book Return Register&lt;/div&gt;\n\n    &lt;div class=&quot;panel&quot;&gt;\n\n        &lt;h3&gt;Latest 10 Return Transactions&lt;/h3&gt;\n\n        &lt;div class=&quot;table-wrap&quot;&gt;\n\n            &lt;table&gt;\n\n                &lt;thead&gt;\n                    &lt;tr&gt;\n                        &lt;th&gt;ISSUE REFERENCE&lt;/th&gt;\n                        &lt;th&gt;MEMBER&lt;/th&gt;\n                        &lt;th&gt;BOOK&lt;/th&gt;\n                        &lt;th&gt;RETURN DATE&lt;/th&gt;\n                        &lt;th&gt;FINE&lt;/th&gt;\n                    &lt;/tr&gt;\n                &lt;/thead&gt;\n\n                &lt;tbody&gt;\n&lt;%\n\treturnCounter = 0;\n\tfor each  returnRec in latestReturns\n\t{\n\t\treturnCounter = returnCounter + 1;\n\t\t%&gt;\n&lt;tr&gt;\n\n                        &lt;td&gt;\n                            &lt;%=returnRec.Issue_Reference%&gt;\n                        &lt;/td&gt;\n\n                        &lt;td&gt;\n                            &lt;%=returnRec.Member_Name%&gt;\n                        &lt;/td&gt;\n\n                        &lt;td&gt;\n                            &lt;%=returnRec.Book_Name%&gt;\n                        &lt;/td&gt;\n\n                        &lt;td&gt;\n                            &lt;%=returnRec.Return_Date%&gt;\n                        &lt;/td&gt;\n\n                        &lt;td&gt;\n                            \u20B9 &lt;%=ifnull(returnRec.Fine_Amount,0)%&gt;\n                        &lt;/td&gt;\n\n                    &lt;/tr&gt;\n&lt;%\n\t}\n\tif(returnCounter == 0)\n\t{\n\t\t%&gt;\n&lt;tr&gt;\n                        &lt;td colspan=&quot;5&quot;&gt;No return transactions found.&lt;/td&gt;\n                    &lt;/tr&gt;\n&lt;%\n\t}\n\t%&gt;\n&lt;/tbody&gt;\n\n            &lt;/table&gt;\n\n        &lt;/div&gt;\n\n    &lt;/div&gt;\n\n\n    &lt;!-- FOOTER --&gt;\n\n    &lt;div class=&quot;footer&quot;&gt;\n        Smart Library Management System \u00B7 Live Dashboard\n    &lt;/div&gt;\n\n    &lt;/div&gt;\n&lt;%\n\n}%&gt;]]>\n</dsp>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+
+
+		workflow
+		{
+		form
+		{
+			Disable_fields as "Disable fields"
+			{
+				type =  form
+				form = Book_Return
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable Member_Name;
+										disable Book_Name;
+										disable Issued_Date;
+										disable Due_Date;
+										hide Late_Days;
+										hide Fine_per_Day;
+										hide Fine_Amount;
+										hide Book_Master;
+						)
+					}
+				}
+
+			}
+			validate_due_date as "validate due date"
+			{
+				type =  form
+				form = Book_Issue
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Issued_Date > zoho.currentdate)
+										{
+											alert "Issue Date must be within the current Date!";
+											cancel submit;
+										}
+										if(input.Due_Date == null)
+										{
+											alert "Please reselect the Issue Date to autofill the Due Date!";
+											cancel submit;
+										}
+										sameBookRec = Book_Issue[Member == input.Member && Book == input.Book && Issue_Status != "Returned"];
+										if(sameBookRec.count() > 0)
+										{
+											alert "This Member Already Bought This Book Earlier and Not Returned !";
+											cancel submit;
+										}
+										maxBookRec = Book_Issue[Member = input.Member && Issue_Status != "Returned"];
+										if(maxBookRec.count() > 3)
+										{
+											alert "The Member have the maximum limit of 3 active Book Issues";
+											cancel submit;
+										}
+										fineRec = Fine_Management[ID == input.Member];
+										if(fineRec.Balance_Amount > 0)
+										{
+											alert "Please pay the remaining fine before issuing a new book!";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			validate_book_details as "validate book details"
+			{
+				type =  form
+				form = Book_Master
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Published_Year != 0 && input.Published_Year > zoho.currentdate.getYear())
+										{
+											alert "Published Year cannot be greater than the Current Year";
+											cancel submit;
+										}
+										if(input.Total_Quantity < 0)
+										{
+											alert "Total Quantity Should not be negative! Please add Book before Issue!";
+											cancel submit;
+										}
+										if(input.Available_Quantity < 0)
+										{
+											alert "Available Quantity Should not be negative! Please add Book before Issue!";
+											cancel submit;
+										}
+										if(input.Book_Name == "" || input.Book_Name == " ")
+										{
+											alert "Don't leave the Book Name Empty!";
+											cancel submit;
+										}
+										if(input.Author_Name == "" || input.Author_Name == " ")
+										{
+											alert "Don't leave the Author Name Empty!";
+											cancel submit;
+										}
+										if(input.ID != null)
+										{
+											issuedCopies = Book_Issue[Book == input.ID && Issue_Status != "Returned"].count();
+											expectedAvailable = input.Total_Quantity - issuedCopies;
+											if(input.Total_Quantity < issuedCopies)
+											{
+												alert "Cannot reduce Total Quantity below " + issuedCopies + " (currently issued copies).";
+												cancel submit;
+											}
+											if(input.Available_Quantity != expectedAvailable)
+											{
+												alert "Available Quantity is system-controlled and cannot be manually overridden.";
+												cancel submit;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			disable_fields1 as "disable fields"
+			{
+				type =  form
+				form = Book_Master
+
+				record event = on add or edit
+					status = inactive
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable Available_Quantity;
+						)
+					}
+				}
+
+			}
+			autofill_Available_quanti as "autofill Available quantity"
+			{
+				type =  form
+				form = Book_Master
+
+				record event = on add
+
+				on user input of Total_Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Total_Quantity != 0)
+										{
+											input.Available_Quantity = input.Total_Quantity;
+										}
+						)
+					}
+				}
+
+			}
+			validate_member1 as "validate member"
+			{
+				type =  form
+				form = Member_Master
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											currMemRec = Member_Master[Member_Name = input.Member_Name && Member_Type == input.Member_Type && Department == input.Department];
+										if(currMemRec.count() > 0)
+										{
+											alert "The Entered Member Already Exists!";
+											cancel submit;
+										}
+										if(input.Membership_Date > zoho.currentdate)
+										{
+											alert "The Membership Date should be greater than  Current Date! ";
+											cancel submit;
+										}
+										if(input.Expiry_Date < input.Membership_Date)
+										{
+											alert "The Membership Expiry Date should be greater than Membership Start Date! ";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			autofill_Due_date as "autofill Due date"
+			{
+				type =  form
+				form = Book_Issue
+
+				record event = on add or edit
+
+				on user input of Issued_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Issued_Date != null)
+										{
+											input.Due_Date = input.Issued_Date.addDay(14);
+										}
+						)
+					}
+				}
+
+			}
+			Disable_fields2 as "Disable fields"
+			{
+				type =  form
+				form = Book_Issue
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable Due_Date;
+										hide Issue_Status;
+										if(input.Issued_Date != null)
+										{
+											input.Due_Date = input.Issued_Date.addDay(14);
+										}
+										input.Issued_By = zoho.loginuser;
+										disable Issued_By;
+						)
+					}
+				}
+
+			}
+			autofill_Issue_Details as "autofill Issue Details"
+			{
+				type =  form
+				form = Book_Return
+
+				record event = on add or edit
+
+				on user input of Issue_Reference
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Issue_Reference != null || input.Issue_Reference != 0)
+										{
+											input.Member_Name = input.Issue_Reference.Member.Member_Name;
+											input.Book_Name = input.Issue_Reference.Book.Book_Name;
+											input.Issued_Date = input.Issue_Reference.Issued_Date;
+											input.Due_Date = input.Issue_Reference.Due_Date;
+										}
+						)
+					}
+				}
+
+			}
+			Calculate_Late_Days as "Calculate Late Days"
+			{
+				type =  form
+				form = Book_Return
+
+				record event = on add or edit
+
+				on user input of Return_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Return_Date != null)
+										{
+											if(input.Return_Date > input.Due_Date)
+											{
+												show Late_Days;
+												show Fine_per_Day;
+												show Fine_Amount;
+												input.Late_Days = input.Due_Date.daysBetween(input.Return_Date);
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Calculate_Total_Amount as "Calculate_Total_Amount"
+			{
+				type =  form
+				form = Book_Return
+
+				record event = on add or edit
+
+				on user input of Fine_per_Day
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Late_Days != null || input.Late_Days != 0 && input.Fine_per_Day != null || input.Fine_per_Day != 0)
+										{
+											input.Fine_Amount = input.Late_Days * input.Fine_per_Day;
+										}
+						)
+					}
+				}
+
+			}
+			autofill_fine_details as "autofill fine details"
+			{
+				type =  form
+				form = Fine_Management
+
+				record event = on add or edit
+
+				on user input of Return_Reference
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Return_Reference != null)
+										{
+											input.Member = input.Return_Reference.Member_Name;
+											input.Fine_Amount = input.Return_Reference.Fine_Amount;
+										}
+						)
+					}
+				}
+
+			}
+			validate_Balance as "validate Balance"
+			{
+				type =  form
+				form = Fine_Management
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Balance_Amount != 0)
+										{
+											alert "Your Balance Fine Amount is: " + input.Balance_Amount + " Please pay this amount within few days!";
+										}
+										if(input.Payment_Date < input.Return_Reference.Return_Date && input.Payment_Date > zoho.currentdate)
+										{
+											alert "The Payment Date should be within the RETURN DATE and CURRENT DATE.";
+										}
+										if(input.Paid_Amount < 0)
+										{
+											alert "Paid amount should not be negative";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			calculate_balance_amt as "calculate balance amt"
+			{
+				type =  form
+				form = Fine_Management
+
+				record event = on add or edit
+
+				on user input of Paid_Amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Fine_Amount != 0 || input.Fine_Amount != null && input.Paid_Amount != 0 || input.Paid_Amount != null)
+										{
+											input.Balance_Amount = input.Fine_Amount - input.Paid_Amount;
+										}
+						)
+					}
+				}
+
+			}
+			update_Payment_Status as "update Payment Status"
+			{
+				type =  form
+				form = Fine_Management
+
+				record event = on add or edit
+
+				on user input of Balance_Amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Balance_Amount != null)
+										{
+											if(input.Balance_Amount == 0)
+											{
+												input.Payment_Status = "Paid";
+											}
+											else if(input.Balance_Amount > 0 && input.Balance_Amount < input.Fine_Amount)
+											{
+												input.Payment_Status = "Partially Paid";
+											}
+											else
+											{
+												input.Payment_Status = "Pending";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Disable_fields3 as "Disable fields"
+			{
+				type =  form
+				form = Fine_Management
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable Payment_Status;
+										disable Balance_Amount;
+										disable Member;
+										disable Fine_Amount;
+						)
+					}
+				}
+
+			}
+			update_and_combine_the_st as "update and combine the status of return to books"
+			{
+				type =  form
+				form = Book_Return
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											issueRec = Book_Issue[ID == input.Issue_Reference];
+										if(input.Return_Date > zoho.currentdate && input.Return_Date < issueRec.Issued_Date)
+										{
+											alert "Return Date must be greater than issue date and within the current Date !";
+											cancel submit;
+										}
+										// bookRec = Book_Master[ID == input.Book_Master];
+										if(input.Return_Condition == "Good")
+										{
+											issueRec.Issue_Status="Returned";
+											// 	bookRec.Available_Quantity=bookRec.Available_Quantity + 1;
+										}
+						)
+					}
+				}
+
+			}
+			update_status as "update status"
+			{
+				type =  form
+				form = Book_Issue
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Issue_Status = "Issued";
+										bookRec = Book_Master[ID == input.Book];
+										if(bookRec != null)
+										{
+											if(bookRec.Available_Quantity > 0)
+											{
+												bookRec.Available_Quantity=bookRec.Available_Quantity - 1;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			update_count_after_return as "update count after return"
+			{
+				type =  form
+				form = Book_Return
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											issueRec = Book_Issue[ID == input.Issue_Reference];
+										if(issueRec != null)
+										{
+											issueRec.Issue_Status="Returned";
+											if(input.Return_Condition == "Good")
+											{
+												bookRec = Book_Master[ID == issueRec.Book];
+												if(bookRec != null)
+												{
+													bookRec.Available_Quantity=bookRec.Available_Quantity + 1;
+												}
+											}
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Librarian"
+			{
+				name = "Librarian"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Librarian Profile\n"
+				ModulePermissions
+				{
+					Category_Master
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Category_Masters={"View","Edit"}
+						}
+					}
+					Book_Master
+					{
+						enabled= Create,Viewall,Modifyall,Import,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Book_Masters={"View","Edit"}
+							Available_Books={"View","Edit"}
+						}
+					}
+					Member_Master
+					{
+						enabled= Create,Viewall,Modifyall,Import,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Member_Masters={"View","Edit"}
+						}
+					}
+					Fine_Management
+					{
+						enabled= Create,Viewall,Modifyall,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Pending_Fine_Report={"View","Edit"}
+							All_Fine_Management={"View","Edit"}
+						}
+					}
+					Book_Issue
+					{
+						enabled= Create,Viewall,Modifyall,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Currently_Issued_Books={"View","Edit"}
+							All_Issues={"View","Edit"}
+							Overdue_Books={"View","Edit"}
+						}
+					}
+					Book_Return
+					{
+						enabled= Create,Viewall,Modifyall,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Book_Return_Report={"View","Edit"}
+						}
+					}
+					Dashboard
+					{
+						enabled = tab
+					}
+				}
+			}
+			"Management"
+			{
+				name = "Management"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Management Profile\n"
+				ModulePermissions
+				{
+					Category_Master
+					{
+						enabled= Create,Viewall,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Category_Masters={"View"}
+						}
+					}
+					Book_Master
+					{
+						enabled= Create,Viewall,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Book_Masters={"View"}
+							Available_Books={"View"}
+						}
+					}
+					Member_Master
+					{
+						enabled= Create,Viewall,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Active_Members={"View"}
+							All_Member_Masters={"View"}
+						}
+					}
+					Fine_Management
+					{
+						enabled= Create,Viewall,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Pending_Fine_Report={"View"}
+							All_Fine_Management={"View"}
+						}
+					}
+					Book_Issue
+					{
+						enabled= Create,Viewall,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Currently_Issued_Books={"View"}
+							All_Issues={"View"}
+							Overdue_Books={"View"}
+						}
+					}
+					Book_Return
+					{
+						enabled= Create,Viewall,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Book_Return_Report={"View"}
+						}
+					}
+					Dashboard
+					{
+						enabled = tab
+					}
+				}
+			}
+			"Admin"
+			{
+				name = "Admin"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Administrator Profile \n"
+				ModulePermissions
+				{
+					Category_Master
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Category_Masters={"View","Edit"}
+						}
+					}
+					Book_Master
+					{
+						enabled= Create,Viewall,Modifyall,Import,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Book_Masters={"View","Edit"}
+							Available_Books={"View","Edit"}
+						}
+					}
+					Member_Master
+					{
+						enabled= Create,Viewall,Modifyall,Import,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Member_Masters={"View","Edit"}
+						}
+					}
+					Fine_Management
+					{
+						enabled= Create,Viewall,Modifyall,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Pending_Fine_Report={"View","Edit"}
+							All_Fine_Management={"View","Edit"}
+						}
+					}
+					Book_Issue
+					{
+						enabled= Create,Viewall,Modifyall,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Currently_Issued_Books={"View","Edit"}
+							All_Issues={"View","Edit"}
+							Overdue_Books={"View","Edit"}
+						}
+					}
+					Book_Return
+					{
+						enabled= Create,Viewall,Modifyall,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Book_Return_Report={"View","Edit"}
+						}
+					}
+					Dashboard
+					{
+						enabled = tab
+					}
+				}
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			text = "SLM"
+			background color = "theme"
+			foreground color = "#ffffff"
+		}
+	}
+
+	web
+	{
+		forms
+		{
+			form Book_Issue
+			{
+				label placement = left
+			}
+			form Book_Master
+			{
+				label placement = left
+			}
+			form Book_Return
+			{
+				label placement = left
+			}
+			form Category_Master
+			{
+				label placement = left
+			}
+			form Fine_Management
+			{
+				label placement = left
+			}
+			form Member_Master
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Category_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Category_ID as "Category ID"
+								Category_Name as "Category Name"
+								Status
+								Description
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Category_ID as "Category ID"
+								Category_Name as "Category Name"
+								Status
+								Description
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Book_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Book_ID as "Book ID"
+								ISBN_Number as "ISBN Number"
+								Book_Name as "Book Name"
+								Author_Name as "Author Name"
+								Publisher
+								Category
+								Language
+								Published_Year as "Published Year"
+								Edition
+								Total_Quantity as "Total Quantity"
+								Available_Quantity as "Available Quantity"
+								Shelf_Location as "Shelf Location"
+								Book_Image as "Book Image"
+								Book_Status as "Book Status "
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Book_ID as "Book ID"
+								ISBN_Number as "ISBN Number"
+								Book_Name as "Book Name"
+								Author_Name as "Author Name"
+								Publisher
+								Category
+								Language
+								Edition
+								Published_Year as "Published Year"
+								Total_Quantity as "Total Quantity"
+								Available_Quantity as "Available Quantity"
+								Shelf_Location as "Shelf Location"
+								Book_Image as "Book Image"
+								Book_Status as "Book Status "
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Member_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Member_ID as "Member ID"
+								Member_Name as "Member Name"
+								Member_Type as "Member Type"
+								Email
+								Mobile_Number as "Mobile Number"
+								Department
+								Membership_Date as "Membership Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Member_ID as "Member ID"
+								Member_Name as "Member Name"
+								Member_Type as "Member Type"
+								Email
+								Mobile_Number as "Mobile Number"
+								Department
+								Membership_Date as "Membership Date"
+								Expiry_Date as "Expiry Date"
+								Address
+								Member_Photo as "Member Photo"
+								Member_Status as "Member Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Issues
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Issue_ID as "Issue ID"
+								Member
+								Book
+								Issued_Date as "Issued Date"
+								Due_Date as "Due Date"
+								Issued_By as "Issued By"
+								Issue_Status as "Issue Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Issue_ID as "Issue ID"
+								Member
+								Book
+								Issued_Date as "Issued Date"
+								Due_Date as "Due Date"
+								Issued_By as "Issued By"
+								Issue_Status as "Issue Status"
+								Remarks
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Book_Return_Report
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Return_ID as "Return ID"
+								Issue_Reference as "Issue Reference"
+								Member_Name as "Member Name"
+								Book_Name as "Book Name"
+								Issued_Date as "Issued Date"
+								Due_Date as "Due Date"
+								Return_Date as "Return Date"
+								Return_Condition as "Return Condition"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Return_ID as "Return ID"
+								Issue_Reference as "Issue Reference"
+								Member_Name as "Member Name"
+								Book_Name as "Book Name"
+								Issued_Date as "Issued Date"
+								Due_Date as "Due Date"
+								Return_Date as "Return Date"
+								Late_Days as "Late Days"
+								Fine_Amount as "Fine Amount"
+								Return_Condition as "Return Condition"
+								Remarks
+								Fine_per_Day as "Fine per Day"
+								Book_Master as "Book Master"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Fine_Management
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fine_ID as "Fine ID"
+								Return_Reference as "Return Reference"
+								Member
+								Fine_Amount as "Fine Amount"
+								Paid_Amount as "Paid Amount"
+								Balance_Amount as "Balance Amount"
+								Payment_Date as "Payment Date"
+								Payment_Status as "Payment Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fine_ID as "Fine ID"
+								Return_Reference as "Return Reference"
+								Member
+								Fine_Amount as "Fine Amount"
+								Paid_Amount as "Paid Amount"
+								Balance_Amount as "Balance Amount"
+								Payment_Date as "Payment Date"
+								Payment_Mode as "Payment Mode"
+								Payment_Status as "Payment Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Available_Books
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Book_ID as "Book ID"
+								ISBN_Number as "ISBN Number"
+								Book_Name as "Book Name"
+								Author_Name as "Author Name"
+								Publisher
+								Category
+								Language
+								Available_Quantity as "Available Quantity"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Book_ID as "Book ID"
+								ISBN_Number as "ISBN Number"
+								Book_Name as "Book Name"
+								Author_Name as "Author Name"
+								Publisher
+								Category
+								Language
+								Edition
+								Published_Year as "Published Year"
+								Total_Quantity as "Total Quantity"
+								Available_Quantity as "Available Quantity"
+								Shelf_Location as "Shelf Location"
+								Book_Image as "Book Image"
+								Book_Status as "Book Status "
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Active_Members
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Member_ID as "Member ID"
+								Member_Name as "Member Name"
+								Member_Type as "Member Type"
+								Email
+								Mobile_Number as "Mobile Number"
+								Department
+								Membership_Date as "Membership Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Member_ID as "Member ID"
+								Member_Name as "Member Name"
+								Member_Type as "Member Type"
+								Email
+								Mobile_Number as "Mobile Number"
+								Department
+								Membership_Date as "Membership Date"
+								Expiry_Date as "Expiry Date"
+								Address
+								Member_Photo as "Member Photo"
+								Member_Status as "Member Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Currently_Issued_Books
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Issue_ID as "Issue ID"
+								Member
+								Book
+								Issued_Date as "Issued Date"
+								Due_Date as "Due Date"
+								Issued_By as "Issued By"
+								Issue_Status as "Issue Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Issue_ID as "Issue ID"
+								Member
+								Book
+								Issued_Date as "Issued Date"
+								Due_Date as "Due Date"
+								Issued_By as "Issued By"
+								Issue_Status as "Issue Status"
+								Remarks
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Overdue_Books
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Issue_ID as "Issue ID"
+								Member
+								Book
+								Issued_Date as "Issued Date"
+								Due_Date as "Due Date"
+								Issued_By as "Issued By"
+								Issue_Status as "Issue Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Issue_ID as "Issue ID"
+								Member
+								Book
+								Issued_Date as "Issued Date"
+								Due_Date as "Due Date"
+								Issued_By as "Issued By"
+								Issue_Status as "Issue Status"
+								Remarks
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Pending_Fine_Report
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fine_ID as "Fine ID"
+								Return_Reference as "Return Reference"
+								Member
+								Fine_Amount as "Fine Amount"
+								Paid_Amount as "Paid Amount"
+								Balance_Amount as "Balance Amount"
+								Payment_Date as "Payment Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fine_ID as "Fine ID"
+								Return_Reference as "Return Reference"
+								Member
+								Fine_Amount as "Fine Amount"
+								Paid_Amount as "Paid Amount"
+								Balance_Amount as "Balance Amount"
+								Payment_Date as "Payment Date"
+								Payment_Mode as "Payment Mode"
+								Payment_Status as "Payment Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Category_Master
+				{
+					icon = "sport-crown"
+				}
+				form  Book_Master
+				{
+					icon = "education-book-open"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section ZC_App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section ZC_Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Dashboard
+				{
+					displayname = "Dashboard"
+					icon = "ui-1-dashboard-half"
+					page Dashboard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+			}
+			space Space_3
+			{
+				displayname = "Space 3"
+				icon = "objects-spaceship"
+
+					report All_Book_Masters
+					{
+						icon = "tech-desktop"
+					}
+				section Book_Masters
+				{
+					displayname = "Book Masters"
+					icon = "education-book-open"
+				}
+					report All_Category_Masters
+					{
+						icon = "tech-desktop"
+					}
+					report Available_Books
+					{
+						icon = "education-book-open"
+					}
+			}
+			space Space_2
+			{
+				displayname = "Space 2"
+				icon = "objects-spaceship"
+
+				section Issues
+				{
+					displayname = "Issues"
+					icon = "design-bug"
+					form  Book_Issue
+					{
+						icon = "education-book-open"
+					}
+					report All_Issues
+					{
+						icon = "tech-desktop"
+					}
+					report Currently_Issued_Books
+					{
+						icon = "education-book-open"
+					}
+					report Overdue_Books
+					{
+						icon = "education-book-open"
+					}
+				}
+				section Book_Return
+				{
+					displayname = "Book Return"
+					icon = "education-book-open"
+					form  Book_Return
+					{
+						icon = "education-book-open"
+					}
+					report Book_Return_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Fine_Management
+				{
+					displayname = "Fine Management"
+					icon = "education-books-46"
+					form  Fine_Management
+					{
+						icon = "education-books-46"
+					}
+					report All_Fine_Management
+					{
+						icon = "tech-desktop"
+					}
+					report Pending_Fine_Report
+					{
+						icon = "education-books-46"
+					}
+				}
+			}
+			space Space_4
+			{
+				displayname = "Space 4"
+				icon = "objects-spaceship"
+
+				section Member_Masters
+				{
+					displayname = "Member Masters"
+					icon = "design-artboard"
+					form  Member_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Member_Masters
+					{
+						icon = "tech-desktop"
+					}
+					report Active_Members
+					{
+						icon = "sport-crown"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		customize
+		{
+			layout = twocolumn
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = chryslerpurple
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
